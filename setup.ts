@@ -29,10 +29,12 @@ async function main() {
   // Step 2: Create symlinks
   const doSymlinks = await confirm({ message: "Create config symlinks?", default: true });
   if (doSymlinks) {
-    await setupSymlinks();
+    // Generate first: the outputs are gitignored, so on a fresh clone they
+    // don't exist yet and setupSymlinks would skip them.
     const theme = await getActiveTheme();
     await generateConfigs(theme);
     log.success(`Generated configs for ${theme.name} theme`);
+    await setupSymlinks();
   }
 
   // Step 2b: AI harness defaults (copy-once; local config may diverge)
