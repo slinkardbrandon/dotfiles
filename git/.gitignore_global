@@ -211,3 +211,5 @@ mempalace.yaml
 
 # playwright-mcp session artifacts
 .playwright-mcp/
+
+**/.claude/settings.local.json

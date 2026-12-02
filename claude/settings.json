@@ -6,9 +6,9 @@
   "permissions": {
     "allow": [
       "Bash(*)",
-      "Read(*)",
-      "Edit(*)",
-      "Write(*)",
+      "Read",
+      "Edit",
+      "Write",
       "Glob(*)",
       "Grep(*)",
       "WebFetch(*)",
