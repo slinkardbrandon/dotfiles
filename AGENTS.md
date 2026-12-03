@@ -21,10 +21,18 @@ dotfiles/
 ├── bat/                  # themes dir (symlinked)
 ├── claude/               # global agent instructions + Claude Code defaults (see below)
 ├── pi/                   # Pi keybindings/extensions/agents defaults (copy-once)
-└── docs/specs/           # decision specs from past sessions
+├── docs/specs/           # decision specs from past sessions
+└── sync-repos.ts         # standalone utility entry point (see below)
 ```
 
 **Orchestration is Bun + TypeScript.** Shell scripts (`bootstrap.sh`, `install.sh`) are kept minimal — all real logic lives in `src/`. Don't add logic to shell scripts.
+
+**Standalone utilities** (currently just `sync-repos.ts` / `src/sync-repos.ts`) follow the
+same entry-point-plus-`src/`-module pattern as `setup.ts`/`sync.ts`, but are deliberately
+**not** called from `setup.ts` or `sync.ts`. They're opt-in, per-machine (config-driven via
+`~/.config/<name>/config`, see `sync-repos.conf.example`), and the user wires scheduling
+(cron, launchd) themselves. Don't wire one into the orchestrator unless asked — that would
+make it run on every machine on every pull, the opposite of opt-in.
 
 ### `src/` modules
 
@@ -41,6 +49,7 @@ dotfiles/
 | `macos.ts` | `applyMacOSDefaults()`, `configureDock()` — macOS only |
 | `theme.ts` | Template rendering, theme switching, Windows Alacritty mirror |
 | `utils.ts` | `log`, `run()`, `runQuiet()`, `DOTFILES_DIR` |
+| `sync-repos.ts` | `syncRepos()` — standalone, not called by `setup.ts`/`sync.ts` (see Architecture) |
 
 ## Platform handling
 

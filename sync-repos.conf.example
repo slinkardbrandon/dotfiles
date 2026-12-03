@@ -1,0 +1,14 @@
+# sync-repos config
+# Copy to ~/.config/sync-repos/config and edit for this machine.
+# One entry per line, "root" or "repo". Blank lines and # comments ignored.
+#
+#   root <dir>   scan under <dir> for repos, at any depth (org-folder layouts
+#                like <dir>/<org>/<repo> work fine). Stops descending as soon
+#                as it finds a real repo, so a repo's own worktree
+#                subdirectories are never touched.
+#   repo <dir>   check this one repo directly, wherever it lives
+
+root ~/dev
+# root ~/dev/open-source
+# repo ~/projects/pet-project-1
+# repo ~/projects/pet-project-2
