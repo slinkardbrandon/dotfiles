@@ -7,6 +7,7 @@
     "sync": "bun run sync.ts",
     "theme": "bun run theme.ts",
     "ai-setup": "bun run ai-setup.ts",
+    "sync-repos": "bun run sync-repos.ts",
     "copilot-export": "bun run src/copilot-transcripts.ts"
   },
   "dependencies": {

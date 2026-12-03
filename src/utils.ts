@@ -16,6 +16,11 @@ export async function run(cmd: string[], opts?: { sudo?: boolean; cwd?: string }
     stdout: "inherit",
     stderr: "inherit",
     stdin: "inherit",
+    // Bun.spawn snapshots env at call time, so a mutated process.env.PATH
+    // (e.g. ensurePath() in sync-repos.ts) is invisible to the child unless
+    // passed explicitly — confirmed by hand, cost an hour chasing a "cron has
+    // no git creds" red herring that was actually just this.
+    env: process.env,
   });
 
   const exitCode = await result.exited;
@@ -28,6 +33,7 @@ export async function runQuiet(cmd: string[]): Promise<string> {
   const result = await Bun.spawn(cmd, {
     stdout: "pipe",
     stderr: "pipe",
+    env: process.env,
   });
 
   const exitCode = await result.exited;
@@ -44,7 +50,7 @@ export async function runQuiet(cmd: string[]): Promise<string> {
 // perfectly usable information on stderr and/or exit non-zero while doing so —
 // `gh auth status` does both — and runQuiet would throw that information away.
 export async function runCapture(cmd: string[]): Promise<string> {
-  const result = Bun.spawn(cmd, { stdout: "pipe", stderr: "pipe" });
+  const result = Bun.spawn(cmd, { stdout: "pipe", stderr: "pipe", env: process.env });
   await result.exited;
   const [out, err] = await Promise.all([
     new Response(result.stdout).text(),
