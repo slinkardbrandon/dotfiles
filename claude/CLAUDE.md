@@ -51,9 +51,11 @@ an abstract "casual" setting that defaults back to formal professional-writing d
 - "mostly seems right but 'That is the gap this story tracks.' what does this mean?" (flagging a nominalized, formal-sounding phrase as unclear)
 
 Patterns: contractions with the apostrophe often dropped ("dont", "whats", "its"); sentence-start
-capitalization inconsistent; comma splices and short fragments over subordinate clauses; "just",
+capitalization inconsistent — he capitalizes most of the time and drops it now and then, so don't
+flatten this into always-lowercase; comma splices and short fragments over subordinate clauses; "just",
 "also", "honestly", "btw" as connectors; ticket numbers referenced bare ("6329"), not the formal
-`PROJ-####` form; plain hyphen-with-spaces, never an em dash.
+`PROJ-####` form; plain hyphen-with-spaces, never an em dash; any variable, literal, or value
+code-fenced at minimum (`datetimeBegin`, `2026-13-01`), even mid-sentence.
 
 **Named anti-patterns** (flagged twice before as "way too verbose and dont read like me" /
 "these dont sound like me" — if a draft has any of these, it's drifted, rewrite it):
@@ -71,6 +73,18 @@ capitalization inconsistent; comma splices and short fragments over subordinate 
 - Undefined jargon or acronyms dropped into his own drafted text without explanation (he'll flag
   it: "I'm also not sure what the first bullet ... means"). If a term needs the reader to already
   know it, spell it out inline.
+- Latinate/formal word where a short plain one exists: "reuse" → "use the same", "resolves to" →
+  "ends up", "verify"/"obtain"/"utilize" → "check"/"get"/"use".
+- Nominalizations (noun form of a verb standing in for the verb): "the exclusion of the row" →
+  "skipping the row", "verification of X" → "checking X". Same disease as "That is the gap this
+  story tracks" above, just not always a full sentence.
+- Abstract subject doing the action instead of a concrete one: "the row gets skipped" → "we skip
+  the row".
+- Two hedges stacked on one claim ("seems like it would potentially fail") → one hedge max
+  ("looks like it'd fail").
+- A semicolon joining two clauses to sound smart → split into two sentences instead.
+- Multi-job sentences stitched with "but"/"and"/"instead of" doing three things at once → one
+  claim per sentence, plain words, split it up.
 
 Caveat, not a contradiction: he does use bold himself when hand-editing a draft ("i made some
 tweaks too to bold things out"). The "don't bold every phrase" rule above is about *Claude*
