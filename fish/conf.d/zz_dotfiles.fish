@@ -1,5 +1,8 @@
-# ~/.config/fish/config.fish
-# Fish shell configuration
+# ~/.config/fish/conf.d/zz_dotfiles.fish
+# Core fish setup. Lives in conf.d (not config.fish) so config.fish stays a
+# real, untracked file that third-party installers (Rancher Desktop, etc.)
+# can freely append to without touching anything git tracks. "zz_" keeps this
+# loading after other conf.d fragments (Fisher plugins, nvm_auto_init.fish).
 
 if status is-interactive
     # Check for dotfiles drift (once per day)

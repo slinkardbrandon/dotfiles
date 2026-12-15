@@ -81,13 +81,15 @@ Generated outputs are gitignored and materialized by running `generateConfigs()`
 
 `src/symlinks.ts` → `setupSymlinks()` creates all live symlinks below. If you're adding a config that should stay live-linked, add the symlink entry there, not ad-hoc. AI harness runtime config is the exception: use `src/ai-harness.ts` because those files intentionally diverge by machine.
 
+`~/.config/fish/config.fish` is also an exception, deliberately **not** symlinked: it stays a real, untracked file so third-party installers (Rancher Desktop, etc.) can append to it without putting their junk in git. The dotfiles-managed fish setup that used to live there now lives in `fish/conf.d/zz_dotfiles.fish` instead, which loads automatically before `config.fish` the same way `nvm_auto_init.fish` already does.
+
 | Source (in repo) | Target (on machine) |
 |---|---|
-| `fish/config.fish` | `~/.config/fish/config.fish` |
 | `fish/aliases.fish` | `~/.config/fish/aliases.fish` |
 | `fish/fish_plugins` | `~/.config/fish/fish_plugins` |
 | `fish/functions/` | `~/.config/fish/functions/` (entire dir) |
 | `fish/conf.d/nvm_auto_init.fish` | `~/.config/fish/conf.d/nvm_auto_init.fish` |
+| `fish/conf.d/zz_dotfiles.fish` | `~/.config/fish/conf.d/zz_dotfiles.fish` |
 | `fish/completions/theme.fish` | `~/.config/fish/completions/theme.fish` |
 | `git/.gitconfig` | `~/.gitconfig` |
 | `git/.gitignore_global` | `~/.gitignore_global` |
@@ -186,7 +188,7 @@ One palace at `~/.mempalace/palace`, shared by every harness. Repos map to **win
 
 Two deliberate workarounds, both deletable once upstream catches up:
 
-- **`MEMPALACE_SUSPEND_AUTOSAVE=1`** (`fish/config.fish`) gates mempalace-pi's auto-ingest, which shells `mempalace mine <dir>` with no flags: projects mode instead of convos, and a wing named after the session directory. `pi/extensions/mempalace-ingest` does it correctly instead, and also covers session close, which mempalace-pi never handled.
+- **`MEMPALACE_SUSPEND_AUTOSAVE=1`** (`fish/conf.d/zz_dotfiles.fish`) gates mempalace-pi's auto-ingest, which shells `mempalace mine <dir>` with no flags: projects mode instead of convos, and a wing named after the session directory. `pi/extensions/mempalace-ingest` does it correctly instead, and also covers session close, which mempalace-pi never handled.
 - **`src/copilot-transcripts.ts`** converts `~/.copilot/session-state/*/events.jsonl` into the `[{role, content}]` JSON mempalace already accepts, because mempalace has no Copilot normalizer ([#2124](https://github.com/MemPalace/mempalace/issues/2124); PRs #2053 and #1592 were both closed unmerged). It self-detects native support and tells you to delete it. Mined state per wing lives in `~/.cache/mempalace-copilot/.mined.json`.
 
 Wing slugs are duplicated in `src/copilot-transcripts.ts` and `pi/extensions/mempalace-ingest/index.ts` (the extension can't import from `src/`). Keep them in sync or the same repo splits across two wings.

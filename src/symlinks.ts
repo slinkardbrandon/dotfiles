@@ -13,9 +13,11 @@ function getSymlinks(): SymlinkEntry[] {
   const fishConfigDir = join(home, ".config", "fish");
   const links: SymlinkEntry[] = [];
 
-  // Fish configuration
+  // Fish configuration. config.fish itself is deliberately NOT symlinked —
+  // it stays a real, untracked file so third-party installers (Rancher
+  // Desktop, etc.) can append to it without touching anything git tracks.
+  // The actual dotfiles-managed setup lives in conf.d/zz_dotfiles.fish below.
   links.push(
-    { source: join(DOTFILES_DIR, "fish", "config.fish"), target: join(fishConfigDir, "config.fish") },
     { source: join(DOTFILES_DIR, "fish", "aliases.fish"), target: join(fishConfigDir, "aliases.fish") },
     { source: join(DOTFILES_DIR, "fish", "fish_plugins"), target: join(fishConfigDir, "fish_plugins") },
   );
@@ -28,10 +30,16 @@ function getSymlinks(): SymlinkEntry[] {
   });
 
   // Fish conf.d — individual symlinks (can't replace the dir; Fisher owns it)
-  links.push({
-    source: join(DOTFILES_DIR, "fish", "conf.d", "nvm_auto_init.fish"),
-    target: join(fishConfigDir, "conf.d", "nvm_auto_init.fish"),
-  });
+  links.push(
+    {
+      source: join(DOTFILES_DIR, "fish", "conf.d", "nvm_auto_init.fish"),
+      target: join(fishConfigDir, "conf.d", "nvm_auto_init.fish"),
+    },
+    {
+      source: join(DOTFILES_DIR, "fish", "conf.d", "zz_dotfiles.fish"),
+      target: join(fishConfigDir, "conf.d", "zz_dotfiles.fish"),
+    },
+  );
 
   // Fish completions — individual symlinks (Fisher owns the dir)
   links.push({
@@ -120,6 +128,25 @@ function getSymlinks(): SymlinkEntry[] {
   return links;
 }
 
+// config.fish used to be a live symlink into the repo. Any machine still on
+// that setup has a dangling/repo-pointing symlink now that config.fish was
+// renamed out from under it — remove it so a real, untracked file can take
+// its place (Rancher Desktop etc. write into that file directly).
+function migrateFishConfigFile() {
+  const home = process.env.HOME!;
+  const target = join(home, ".config", "fish", "config.fish");
+
+  try {
+    const stat = lstatSync(target);
+    if (!stat.isSymbolicLink()) return;
+    if (!readlinkSync(target).startsWith(DOTFILES_DIR)) return;
+    rmSync(target);
+    log.success(`Migrated: ${target} is now a plain file (was a dotfiles symlink)`);
+  } catch {
+    // Target doesn't exist, nothing to migrate
+  }
+}
+
 function cleanupTmuxSessionRestore() {
   const home = process.env.HOME!;
   const paths = [
@@ -171,6 +198,8 @@ async function createSymlink(source: string, target: string) {
 
 export async function setupSymlinks() {
   log.step("Creating symlinks");
+
+  migrateFishConfigFile();
 
   const links = getSymlinks();
 
