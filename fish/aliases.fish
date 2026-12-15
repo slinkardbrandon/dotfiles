@@ -50,8 +50,13 @@ if command -v nvim >/dev/null 2>&1
 end
 
 # Quick edits
-alias reload='source ~/.config/fish/config.fish'
-alias fishconfig='$EDITOR ~/.config/fish/config.fish'
+function reload --description 'Re-source dotfiles fish config (and config.fish if present)'
+    source ~/.config/fish/conf.d/zz_dotfiles.fish
+    if test -f ~/.config/fish/config.fish
+        source ~/.config/fish/config.fish
+    end
+end
+alias fishconfig='$EDITOR ~/dotfiles/fish/conf.d/zz_dotfiles.fish'
 
 # Network
 alias ip='curl ifconfig.me'

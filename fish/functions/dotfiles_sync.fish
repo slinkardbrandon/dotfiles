@@ -4,6 +4,6 @@ function dotfiles_sync --description 'Pull latest dotfiles and run sync'
     cd $prev
 
     # Reload fish config so new aliases/functions are available immediately
-    source ~/.config/fish/config.fish
+    reload
     echo "[✓] Fish config reloaded"
 end
