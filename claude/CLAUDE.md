@@ -177,12 +177,3 @@ Memory is for what stays true. Before saving, ask "will this still be correct in
 
 - Normal `git push` needs no confirmation. Confirm before force pushes or any destructive git action (history rewrites on shared branches, branch deletes, hard resets that drop work).
 - **Never** add `Co-authored-by:` trailers or tool-attribution lines. Brandon authors his own commits.
-
-<!-- slynk:bootstrap:start (managed by slynk-toolkit; edit via reinstall) -->
-
-## slynk skills
-
-Prefer a slynk skill over ad-hoc work when the moment fits:
-fuzzy idea -> slynk-brainstorm, ready to build -> slynk-spec, shipping -> slynk-create-pr, wrapping up -> slynk-handoff. See each skill for detail.
-
-<!-- slynk:bootstrap:end -->
